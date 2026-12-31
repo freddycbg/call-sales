@@ -1,0 +1,63 @@
+\set ON_ERROR_STOP 1
+\set A '00000000-0000-0000-0000-00000000000a'
+\set B '00000000-0000-0000-0000-00000000000b'
+\set C '00000000-0000-0000-0000-00000000000c'
+\set X '00000000-0000-0000-0000-00000000000d'
+create schema t; create function t.ok(t text, b boolean) returns void language plpgsql as $$ begin if b is not true then raise exception 'FAIL %', t; end if; raise notice 'PASS %', t; end $$;
+create function t.fails(t text, q text, m text) returns void language plpgsql as $$ begin execute q; raise exception 'NOFAIL'; exception when others then if sqlerrm ilike '%'||m||'%' then raise notice 'PASS %', t; else raise exception 'FAIL %: %', t, sqlerrm; end if; end $$;
+grant usage on schema t to public;
+insert into auth.users values (:'A','{"name":"Admin"}','{"crm_role":"admin"}'),(:'B','{"name":"Uno"}','{"crm_role":"agent"}'),(:'C','{"name":"Dos"}','{"crm_role":"agent"}'),(:'X','{"name":"Intruso","crm_role":"admin"}','{}');
+select t.ok('self sign-up is inactive agent', (select not active and role='agent' from profiles where id=:'X'));
+set role service_role;
+select t.ok('webhook new', ingest_lead('{"name":"Ana Prueba","phone":"(305) 555-0101","state":"Florida","zip":"33101","lang":"es","legal_status":"sí","source":"Meta Vida","test":"true"}')->>'result'='new');
+select t.ok('webhook duplicate', ingest_lead('{"phone":"+1 305 555 0101"}')->>'result'='duplicate');
+select t.ok('webhook bad phone', ingest_lead('{"phone":"123"}')->>'result'='invalid');
+reset role;
+select t.ok('fields saved', (select state='FL' and legal_status and tzs='{America/New_York}' and status='nuevo' and lane=1 from leads));
+select t.ok('duplicate leaves note', (select count(*)=1 from notes));
+set role anon;
+select t.fails('anon cannot read','select * from leads','permission denied');
+select t.fails('anon cannot ingest','select ingest_lead(''{}'')','permission denied');
+reset role; set role authenticated;
+select set_config('request.uid', :'X', false);
+select t.ok('inactive user sees nothing', (select count(*)=0 from leads));
+select t.fails('inactive cannot add','select add_lead(''{"phone":"3055550199"}'')','No autorizado');
+select set_config('request.uid', :'B', false);
+select t.ok('agent does not see unassigned', (select count(*)=0 from leads));
+select t.fails('agent cannot write table','update leads set assigned_to=auth.uid()','permission denied');
+select t.fails('agent cannot promote self','update profiles set role=''admin''','permission denied');
+select t.fails('agent cannot assign','select assign_leads(array[1],array[auth.uid()])','No autorizado');
+select t.fails('agent cannot import','select import_leads(''[{}]'',''x'',''y'')','No autorizado');
+select t.fails('agent cannot call private writer','select private.put_lead(''{}'',''x'',null,null,null,null,false)','permission denied');
+select set_config('request.uid', :'A', false);
+select t.ok('import splits, dedupes, rejects', import_leads('[{"name":"a","phone":"2125550001","state":"NY"},{"name":"b","phone":"3125550002","state":"IL"},{"name":"c","phone":"212-555-0001"},{"name":"d","phone":"55"},{"name":"e","phone":"9155550003","state":"TX","zip":"79901"},{"name":"f","phone":"6155550004","state":"TN"}]','Lote 1','GOAT aged',array[:'B',:'C']::uuid[],true) - 'batch_id' = '{"new":4,"duplicate":1,"invalid":1}');
+select t.ok('round robin 2 and 2', (select count(*) filter (where assigned_to=:'B')=2 and count(*) filter (where assigned_to=:'C')=2 from leads));
+select t.ok('El Paso is mountain, TN without ZIP keeps both', (select bool_and(case state when 'TX' then tzs='{America/Denver}' when 'TN' then cardinality(tzs)=2 else true end) from leads));
+select t.ok('assign webhook lead', assign_leads(array[1],array[:'B']::uuid[])=1);
+select set_config('request.uid', :'C', false);
+select t.fails('other agent cannot touch it','select add_note(1,''x'')','no disponible');
+select t.ok('other agent cannot read its notes', (select count(*)=0 from notes where lead_id=1));
+select set_config('request.uid', :'B', false);
+select t.ok('agent sees own 3', (select count(*)=3 from leads));
+select t.ok('first call asks for message', (log_attempt(1,'call','No contestó')->>'send_message')::boolean);
+select t.ok('NUEVO becomes LLAMADO', (select status='llamado' from leads where id=1));
+select log_attempt(1,'call'), log_attempt(1,'call'), log_attempt(1,'sms');
+select t.fails('4th call same day blocked','select log_attempt(1,''call'')','3 intentos hoy');
+reset role; update attempts set at = at - interval '3 days' where kind='call';
+insert into attempts(lead_id,kind,n,by_user,at) select 1,'call',3+g,:'B',now()-interval '2 days' from generate_series(1,5) g; set role authenticated;
+select t.fails('9th call blocked','select log_attempt(1,''call'')','8 intentos');
+select set_next_call(1, now()+interval '1 day');
+select t.fails('sold needs a sale','select set_status(1,''vendido'')','Registra la venta');
+select t.fails('appointment needs a date','select set_status(1,''cita'')','fecha');
+select set_status(1,'cita',now()+interval '2 days');
+select t.ok('AP is monthly x 12', register_sale(1,'Whole Life',85.50,current_date)=1026);
+select t.ok('sold clears next call, history has author', (select status='vendido' and next_call_at is null from leads where id=1) and (select count(*)=3 from status_history where lead_id=1 and by_user=:'B'));
+select set_status(1,'no_vendido');
+select t.ok('leaving VENDIDO voids sale', (select voided_at is not null from sales));
+reset role;
+select t.ok('hours', private.in_hours('{America/New_York}','2026-07-01 12:00Z') and not private.in_hours('{America/New_York}','2026-07-01 11:59Z') and not private.in_hours('{America/New_York}','2026-07-02 01:00Z') and private.in_hours('{}',now()) is null and not private.in_hours('{America/New_York,America/Chicago}','2026-07-01 12:30Z'));
+set role authenticated; select set_config('request.uid', :'A', false);
+select set_active(:'B',false); select set_config('request.uid', :'B', false);
+select t.ok('deactivated agent loses access', (select count(*)=0 from leads)); select set_config('request.uid', :'A', false);
+select t.ok('test data removed', delete_test_data()=5);
+select t.ok('no leads left', (select count(*)=0 from leads));
