@@ -275,10 +275,10 @@ let ready=!CFG,off='';
 const gate=()=>`<div class="gate"><section class="card"><span class="logo" role="img" aria-label="$10K Month"></span>${!ready?'<p>Cargando…</p>':off?`<p>${off}</p><button class="btn" data-a="logout">Salir</button>`:`<h1>Entrar</h1>${`<form class="form" data-f="login" style="grid-template-columns:minmax(0,1fr)"><label>Email<input id="lgE" type="email" required autocomplete="username"></label><label>Contraseña<input id="lgP" type="password" required autocomplete="current-password"></label><p id="lgM" role="alert" style="color:#b00200"></p><button class="btn r" id="lgB">Entrar</button></form>`}<small>Las cuentas las crea el administrador.</small>`}</section></div>`;
 const calm=()=>$$('#main .pop:not([hidden])').length==0&&!$('#info').open&&!document.activeElement?.closest?.('#main input,#main select,#main textarea');
 let ch,lt;
-async function enter(session){const id=session?.user?.id||null;if(id===D.uid&&ready)return;D.uid=id;off='';
-if(!id){TABLES.forEach(t=>D[t]=[]);D.me=null;ready=true;ch&&sb.removeChannel(ch);ch=null;return render()}
-ready=false;render();try{await load();if(!D.me?.active){D.me=null;off='Tu cuenta todavía no está activa. Avísale a tu administrador.'}}catch{off='No se pudieron cargar los datos. Recarga la página.'}ready=true;render();
-if(D.me)ch=sb.channel('leads').on('postgres_changes',{event:'*',schema:'public',table:'leads'},p=>{clearTimeout(lt);lt=setTimeout(async()=>{try{await load();if(calm())render();else topbar();if(p.eventType=='INSERT')toast('Lead nuevo')}catch{}},800)}).subscribe()}
+async function enter(session){const id=session?.user?.id||null;if(id===D.uid)return;D.uid=id;if(ch){sb.removeChannel(ch);ch=null}off='';
+if(!id){TABLES.forEach(t=>D[t]=[]);D.me=null;ready=true;return render()}
+ready=false;render();try{await load();if(D.uid!==id)return;if(!D.me?.active){D.me=null;off='Tu cuenta todavía no está activa. Avísale a tu administrador.'}}catch{off='No se pudieron cargar los datos. Recarga la página.'}ready=true;render();
+if(D.me)ch=sb.channel('leads-'+id).on('postgres_changes',{event:'*',schema:'public',table:'leads'},p=>{clearTimeout(lt);lt=setTimeout(async()=>{try{await load();if(calm())render();else topbar();if(p.eventType=='INSERT')toast('Lead nuevo')}catch{}},800)}).subscribe()}
 if(CFG){sb=supabase.createClient(CFG.url,CFG.key);sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>enter(s)));
 setInterval(async()=>{if(D.me&&!document.hidden){try{await load();if(calm()&&!$('#st').open)render()}catch{}}},3e5)}
 setInterval(()=>$$('[data-tz]').forEach(e=>{const l=byId(e.dataset.tz);if(l)e.innerHTML=clock(l)}),3e4);
