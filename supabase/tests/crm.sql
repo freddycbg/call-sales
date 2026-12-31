@@ -6,7 +6,7 @@
 create schema t; create function t.ok(t text, b boolean) returns void language plpgsql as $$ begin if b is not true then raise exception 'FAIL %', t; end if; raise notice 'PASS %', t; end $$;
 create function t.fails(t text, q text, m text) returns void language plpgsql as $$ begin execute q; raise exception 'NOFAIL'; exception when others then if sqlerrm ilike '%'||m||'%' then raise notice 'PASS %', t; else raise exception 'FAIL %: %', t, sqlerrm; end if; end $$;
 grant usage on schema t to public;
-insert into auth.users values (:'A','{"name":"Admin"}','{"crm_role":"admin"}'),(:'B','{"name":"Uno"}','{"crm_role":"agent"}'),(:'C','{"name":"Dos"}','{"crm_role":"agent"}'),(:'X','{"name":"Intruso","crm_role":"admin"}','{}');
+insert into auth.users (id,raw_user_meta_data,raw_app_meta_data) values (:'A','{"name":"Admin"}','{"crm_role":"admin"}'),(:'B','{"name":"Uno"}','{"crm_role":"agent"}'),(:'C','{"name":"Dos"}','{"crm_role":"agent"}'),(:'X','{"name":"Intruso","crm_role":"admin"}','{}');
 select t.ok('self sign-up is inactive agent', (select not active and role='agent' from profiles where id=:'X'));
 set role service_role;
 select t.ok('webhook new', ingest_lead('{"name":"Ana Prueba","phone":"(305) 555-0101","state":"Florida","zip":"33101","lang":"es","legal_status":"sí","source":"Meta Vida","test":"true"}')->>'result'='new');
@@ -30,7 +30,7 @@ select t.fails('agent cannot assign','select assign_leads(array[1],array[auth.ui
 select t.fails('agent cannot import','select import_leads(''[{}]'',''x'',''y'')','No autorizado');
 select t.fails('agent cannot call private writer','select private.put_lead(''{}'',''x'',null,null,null,null,false)','permission denied');
 select set_config('request.uid', :'A', false);
-select t.ok('import splits, dedupes, rejects', import_leads('[{"name":"a","phone":"2125550001","state":"NY"},{"name":"b","phone":"3125550002","state":"IL"},{"name":"c","phone":"212-555-0001"},{"name":"d","phone":"55"},{"name":"e","phone":"9155550003","state":"TX","zip":"79901"},{"name":"f","phone":"6155550004","state":"TN"}]','Lote 1','GOAT aged',array[:'B',:'C']::uuid[],true) - 'batch_id' = '{"new":4,"duplicate":1,"invalid":1}');
+select t.ok('import splits, dedupes, rejects', import_leads('[{"name":"a","phone":"2125550001","state":"NY"},{"name":"b","phone":"3125550002","state":"IL"},{"name":"c","phone":"212-555-0001"},{"name":"d","phone":"55"},{"name":"e","phone":"9155550003","state":"TX","zip":"79901"},{"name":"f","phone":"6155550004","state":"TN"}]','Lote 1','Lote aged',array[:'B',:'C']::uuid[],true) - 'batch_id' = '{"new":4,"duplicate":1,"invalid":1}');
 select t.ok('round robin 2 and 2', (select count(*) filter (where assigned_to=:'B')=2 and count(*) filter (where assigned_to=:'C')=2 from leads));
 select t.ok('El Paso is mountain, TN without ZIP keeps both', (select bool_and(case state when 'TX' then tzs='{America/Denver}' when 'TN' then cardinality(tzs)=2 else true end) from leads));
 select t.ok('assign webhook lead', assign_leads(array[1],array[:'B']::uuid[])=1);
@@ -50,8 +50,9 @@ select set_next_call(1, now()+interval '1 day');
 select t.fails('sold needs a sale','select set_status(1,''vendido'')','Registra la venta');
 select t.fails('appointment needs a date','select set_status(1,''cita'')','fecha');
 select set_status(1,'cita',now()+interval '2 days');
+select set_appt_result(1,'no_show'); select t.ok('no-show returns to follow-up', (select status='seguimiento' and appt_result='no_show' and appt_at is null from leads where id=1)); select set_status(1,'cita',now()+interval '2 days');
 select t.ok('AP is monthly x 12', register_sale(1,'Whole Life',85.50,current_date)=1026);
-select t.ok('sold clears next call, history has author', (select status='vendido' and next_call_at is null from leads where id=1) and (select count(*)=3 from status_history where lead_id=1 and by_user=:'B'));
+select t.ok('sold clears next call, history has author', (select status='vendido' and next_call_at is null from leads where id=1) and (select count(*)=5 from status_history where lead_id=1 and by_user=:'B'));
 select set_status(1,'no_vendido');
 select t.ok('leaving VENDIDO voids sale', (select voided_at is not null from sales));
 reset role;

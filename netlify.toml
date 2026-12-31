@@ -1,0 +1,12 @@
+[build]
+  command = "npm install && NODE_MODULES=node_modules OUT=dist sh -c 'mkdir -p dist && cp -r docs dist/ && python3 build.py'"
+  publish = "dist"
+[build.environment]
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

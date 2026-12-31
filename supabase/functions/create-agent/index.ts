@@ -11,5 +11,9 @@ Deno.serve(async (req) => {
   const { name, email, password } = await req.json().catch(() => ({}));
   if (!name || !email || typeof password !== "string" || password.length < 10) return reply(400, { error: "Nombre, correo y contraseña de 10 caracteres o más" });
   const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name }, app_metadata: { crm_role: "agent" } });
-  return error ? reply(400, { error: error.message }) : reply(201, { id: data.user.id });
+  if (error) return reply(400, { error: error.message });
+  // The login server writes app_metadata after the row exists, so the profile starts switched off. Switch it on here.
+  const { data: on, error: e2 } = await db.from("profiles").update({ active: true }).eq("id", data.user.id).select("id");
+  if (e2 || !on?.length) { await db.auth.admin.deleteUser(data.user.id); return reply(500, { error: "No se pudo activar la cuenta" }); }
+  return reply(201, { id: data.user.id });
 });

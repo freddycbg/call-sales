@@ -1,16 +1,37 @@
 # $10K Month Leads
 
-Demo de la tienda de leads y el panel para agentes. Todo usa datos ficticios: no cobra, no verifica licencias y no guarda nada al recargar.
+CRM de ventas telefónicas con la tienda y el panel de $10K Month.
 
-- `index.html`: página lista para abrir en el navegador.
-- `src/`: estilos, lógica, estructura y logo. Los datos de ejemplo están al inicio de `src/app.js`.
+- Sin base de datos conectada funciona en modo de prueba: empieza vacío y no guarda nada al recargar.
+- Con `SUPABASE_URL` y `SUPABASE_KEY` (la clave **publishable**, nunca la secreta) pide login y guarda en Supabase.
 
-- `docs/`: los 26 documentos de Important Resources. El texto está en `docs-src/` y se convierten a PDF con `npm run docs`.
+## Carpetas
 
-Los guiones y la política de reemplazos son textos propios y borradores: deben revisarlos la agencia y un abogado.
+- `src/`: estructura, estilos, tienda (`app.js`) y CRM (`crm.js`). `build.py` lo une todo en `index.html`.
+- `supabase/migrations/`: tablas, permisos y reglas. `supabase/functions/`: entrada de leads y creación de agentes.
+- `docs/` y `docs-src/`: los 26 documentos de Important Resources (`npm run docs`).
 
-Para cambiarla: `npm install`, edita `src/`, y luego `npm run build` y `npm test`.
+## Puesta en marcha
 
-Pendiente antes de lanzar: pagos, base de datos, verificación NIPR, políticas legales, precios y stock reales.
+1. Aplicar `supabase/migrations/` y desplegar las dos funciones. `lead-webhook` va sin verificación de JWT y necesita el secreto `LEAD_WEBHOOK_SECRET`.
+2. En Supabase, desactivar el registro público.
+3. Crear el usuario administrador en Authentication > Users y ejecutar `supabase/first-admin.sql` con su correo.
+4. Conectar el repo en Netlify con las dos variables. `netlify.toml` hace el resto.
+
+## Webhook
+
+`POST https://<proyecto>.supabase.co/functions/v1/lead-webhook` con la cabecera `x-webhook-secret` y un JSON:
+
+`{"name":"","phone":"","email":"","city":"","state":"","zip":"","language":"","legal_status":"yes","created_time":"","source":""}`
+
+201 = nuevo, 200 = duplicado, 422 = teléfono inválido, 401 = secreto incorrecto. Con `"test": true` queda marcado como PRUEBA y se puede borrar desde Agency.
+
+## Pruebas
+
+- `npm test`: pantallas y flujo en modo de prueba, a 3 anchos.
+- `sh supabase/tests/run.sh`: reglas y permisos de la base.
+- `npm run test:live`: circuito completo con Postgres, PostgREST y GoTrue locales (Docker y Deno).
+
+Los guiones y la política de reemplazos son borradores propios: deben revisarlos la agencia y un abogado. No hay cobros, verificación NIPR ni telefonía conectados.
 
 Iconos Phosphor (MIT) y letra Source Sans 3 (OFL).

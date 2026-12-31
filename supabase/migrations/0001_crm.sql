@@ -7,14 +7,16 @@ create type public.lead_status as enum ('nuevo','llamado','seguimiento','cita','
 
 create table public.profiles (
   id uuid primary key references auth.users on delete cascade,
-  name text not null default '',
+  name text not null default '', email text,
   role text not null default 'agent' check (role in ('admin','agent')),
   active boolean not null default false,
+  details jsonb not null default '{}',
   created_at timestamptz not null default now()
 );
 create table public.batches (
   id bigint generated always as identity primary key,
   name text not null, source text not null,
+  cost numeric(10,2) check (cost >= 0),
   is_test boolean not null default false,
   created_by uuid references public.profiles, created_at timestamptz not null default now()
 );
@@ -23,12 +25,13 @@ create table public.leads (
   name text not null default '', phone text not null unique check (phone ~ '^\+1[2-9][0-9]{9}$'),
   email text, city text, state text, zip text, lang text,
   legal_status boolean,
-  source text not null, lane smallint check (lane in (1,2)),
+  source text not null, lead_type text, lane smallint check (lane in (1,2)),
   batch_id bigint references public.batches,
   received_at timestamptz not null default now(), created_at timestamptz not null default now(),
   assigned_to uuid references public.profiles,
   status public.lead_status not null default 'nuevo', status_at timestamptz not null default now(),
   next_call_at timestamptz, appt_at timestamptz,
+  appt_result text check (appt_result in ('shown','no_show')),
   tzs text[] not null default '{}',   -- every time zone the lead may be in; usually one
   is_test boolean not null default false
 );
@@ -83,7 +86,7 @@ $$ select private.is_admin() or (private.is_active() and exists (select 1 from p
 -- New accounts start inactive unless the server created them with a role, so an open sign-up sees nothing.
 create function private.new_user() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.profiles (id, name, role, active) values (new.id, coalesce(new.raw_user_meta_data->>'name',''),
+  insert into public.profiles (id, name, email, role, active) values (new.id, coalesce(new.raw_user_meta_data->>'name',''), new.email,
     case when new.raw_app_meta_data->>'crm_role' = 'admin' then 'admin' else 'agent' end,
     coalesce(new.raw_app_meta_data->>'crm_role' in ('admin','agent'), false));
   return new;
@@ -158,10 +161,10 @@ begin
   if v_phone is null then result := 'invalid'; return; end if;
   select code into v_state from private.states where code = upper(trim(r->>'state')) or lower(name) = lower(trim(r->>'state'));
   begin v_at := nullif(trim(r->>'received_at'),'')::timestamptz; exception when others then v_at := null; end;
-  insert into public.leads (name, phone, email, city, state, zip, lang, legal_status, source, lane, batch_id, received_at, assigned_to, is_test)
+  insert into public.leads (name, phone, email, city, state, zip, lang, legal_status, source, lead_type, lane, batch_id, received_at, assigned_to, is_test)
   values (left(trim(coalesce(r->>'name','')),200), v_phone, nullif(left(lower(trim(r->>'email')),200),''), nullif(left(trim(r->>'city'),100),''), v_state,
     substring(r->>'zip' from '[0-9]{5}'), nullif(left(lower(trim(r->>'lang')),20),''), private.yes_no(r->>'legal_status'),
-    p_source, p_lane, p_batch, least(coalesce(v_at, now()), now()), p_agent, p_test)
+    p_source, nullif(left(trim(r->>'lead_type'),50),''), p_lane, p_batch, least(coalesce(v_at, now()), now()), p_agent, p_test)
   on conflict (phone) do nothing returning id into lead_id;
   if lead_id is null then
     result := 'duplicate'; select id into lead_id from public.leads where phone = v_phone; return;
@@ -192,7 +195,7 @@ begin
 end $$;
 
 -- p_agents: none leaves the batch unassigned, one takes it all, several share it in turns.
-create function public.import_leads(p_rows jsonb, p_name text, p_source text, p_agents uuid[] default '{}', p_test boolean default false)
+create function public.import_leads(p_rows jsonb, p_name text, p_source text, p_agents uuid[] default '{}', p_test boolean default false, p_type text default null, p_cost numeric default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare r jsonb; x record; b bigint; n int := 0; d int := 0; bad int := 0; k int := coalesce(array_length(p_agents,1),0);
 begin
@@ -200,9 +203,9 @@ begin
   if jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) not between 1 and 5000 then raise exception 'Entre 1 y 5000 filas por lote'; end if;
   if coalesce(trim(p_source),'') = '' then raise exception 'Falta la fuente'; end if;
   if exists (select 1 from unnest(p_agents) a where not exists (select 1 from public.profiles where id = a and active)) then raise exception 'Agente no válido'; end if;
-  insert into public.batches (name, source, is_test, created_by) values (coalesce(nullif(trim(p_name),''),p_source), trim(p_source), p_test, auth.uid()) returning id into b;
+  insert into public.batches (name, source, cost, is_test, created_by) values (coalesce(nullif(trim(p_name),''),p_source), trim(p_source), p_cost, p_test, auth.uid()) returning id into b;
   for r in select * from jsonb_array_elements(p_rows) loop
-    select * into x from private.put_lead(r, trim(p_source), 2::smallint, b, case when k > 0 then p_agents[1 + n % k] end, auth.uid(), p_test);
+    select * into x from private.put_lead(r || jsonb_build_object('lead_type', p_type), trim(p_source), 2::smallint, b, case when k > 0 then p_agents[1 + n % k] end, auth.uid(), p_test);
     if x.result = 'new' then n := n + 1; elsif x.result = 'duplicate' then d := d + 1; else bad := bad + 1; end if;
   end loop;
   return jsonb_build_object('batch_id', b, 'new', n, 'duplicate', d, 'invalid', bad);
@@ -241,7 +244,16 @@ begin
   if p_status = 'vendido' and l.status <> 'vendido' then raise exception 'Registra la venta para marcar VENDIDO'; end if;
   if p_status = 'cita' and coalesce(p_appt, l.appt_at) is null then raise exception 'Falta la fecha de la cita'; end if;
   perform private.move(l, p_status);
-  if p_status = 'cita' then update public.leads set appt_at = coalesce(p_appt, l.appt_at) where id = l.id; end if;
+  if p_status = 'cita' then update public.leads set appt_at = coalesce(p_appt, l.appt_at), appt_result = null where id = l.id; end if;
+end $$;
+
+-- A no-show goes back to follow-up.
+create function public.set_appt_result(p_lead bigint, p_result text) returns void language plpgsql security definer set search_path = '' as $$
+declare l public.leads := private.lock_lead(p_lead);
+begin
+  if l.status <> 'cita' then raise exception 'Este lead no tiene una cita'; end if;
+  update public.leads set appt_result = p_result where id = p_lead;
+  if p_result = 'no_show' then perform private.move(l, 'seguimiento'); end if;
 end $$;
 
 -- 8 outgoing calls per lead, 3 per day on the lead's own calendar. Calling out of hours is recorded, not blocked.
@@ -282,6 +294,11 @@ begin
   if not private.is_admin() or p_user = auth.uid() then raise exception 'No autorizado' using errcode = '42501'; end if;
   update public.profiles set active = p_active where id = p_user;
 end $$;
+create function public.save_details(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.is_active() or jsonb_typeof(p) <> 'object' or length(p::text) > 20000 then raise exception 'No autorizado' using errcode = '42501'; end if;
+  update public.profiles set details = p where id = auth.uid();
+end $$;
 create function public.delete_test_data() returns int language plpgsql security definer set search_path = '' as $$
 declare c int;
 begin
@@ -292,13 +309,14 @@ end $$;
 
 revoke execute on all functions in schema private from public, anon;
 grant execute on function private.is_active(), private.is_admin(), private.sees(bigint) to authenticated;
-revoke execute on function public.ingest_lead(jsonb), public.add_lead(jsonb), public.import_leads(jsonb,text,text,uuid[],boolean), public.assign_leads(bigint[],uuid[]),
+revoke execute on function public.ingest_lead(jsonb), public.add_lead(jsonb), public.import_leads(jsonb,text,text,uuid[],boolean,text,numeric), public.assign_leads(bigint[],uuid[]),
   public.set_status(bigint,public.lead_status,timestamptz), public.log_attempt(bigint,text,text,int), public.add_note(bigint,text), public.set_next_call(bigint,timestamptz),
-  public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.delete_test_data() from public, anon, authenticated;
+  public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.set_appt_result(bigint,text), public.save_details(jsonb), public.delete_test_data() from public, anon, authenticated;
 grant execute on function public.ingest_lead(jsonb) to service_role;
-grant execute on function public.add_lead(jsonb), public.import_leads(jsonb,text,text,uuid[],boolean), public.assign_leads(bigint[],uuid[]),
+grant select, update on public.profiles to service_role;
+grant execute on function public.add_lead(jsonb), public.import_leads(jsonb,text,text,uuid[],boolean,text,numeric), public.assign_leads(bigint[],uuid[]),
   public.set_status(bigint,public.lead_status,timestamptz), public.log_attempt(bigint,text,text,int), public.add_note(bigint,text), public.set_next_call(bigint,timestamptz),
-  public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.delete_test_data() to authenticated;
+  public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.set_appt_result(bigint,text), public.save_details(jsonb), public.delete_test_data() to authenticated;
 
 -- New leads appear without reloading. Realtime applies the same read rules.
 do $$ begin if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then alter publication supabase_realtime add table public.leads; end if; end $$;

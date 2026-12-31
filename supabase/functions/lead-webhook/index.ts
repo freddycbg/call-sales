@@ -8,7 +8,7 @@ const reply = (status: number, body: unknown) => Response.json(body, { status })
 const NAMES: Record<string, string[]> = {
   name: ["name", "nombre", "full_name"], phone: ["phone", "telefono", "teléfono", "phone_number"], email: ["email", "correo"],
   city: ["city", "ciudad"], state: ["state", "estado"], zip: ["zip", "zip_code", "codigo_postal"], lang: ["lang", "language", "idioma"],
-  legal_status: ["legal_status", "estatus_legal"], received_at: ["received_at", "created_time", "fecha_hora"], source: ["source", "fuente"], test: ["test", "prueba"],
+  legal_status: ["legal_status", "estatus_legal"], received_at: ["received_at", "created_time", "fecha_hora"], lead_type: ["lead_type", "tipo"], source: ["source", "fuente"], test: ["test", "prueba"],
 };
 Deno.serve(async (req) => {
   if (req.method !== "POST") return reply(405, { error: "Use POST" });

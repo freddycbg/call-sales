@@ -1,6 +1,15 @@
 {
   "name": "call-sales",
   "private": true,
-  "scripts": { "docs": "node build-docs.js", "build": "python3 build.py", "test": "node test/flow.js" },
-  "devDependencies": { "@phosphor-icons/core": "2.1.1", "playwright": "*" }
+  "scripts": {
+    "docs": "node build-docs.js",
+    "build": "python3 build.py",
+    "test": "node test/flow.js",
+    "test:live": "node test/live.js"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "@supabase/supabase-js": "2.121.0",
+    "playwright": "*"
+  }
 }
