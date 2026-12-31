@@ -1,6 +1,6 @@
 {
   "name": "call-sales",
   "private": true,
-  "scripts": { "build": "python3 build.py", "test": "node test/flow.js" },
+  "scripts": { "docs": "node build-docs.js", "build": "python3 build.py", "test": "node test/flow.js" },
   "devDependencies": { "@phosphor-icons/core": "2.1.1", "playwright": "*" }
 }

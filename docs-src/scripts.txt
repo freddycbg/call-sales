@@ -1,0 +1,544 @@
+=== FEX Script #1
+A full phone conversation for final expense coverage, from hello to application.
+## Open the call
+> Hi, is this [client name]? This is [your name], a licensed agent in [state]. You asked for information about coverage for final expenses, and I'm calling to go over it. Is now still a good time?
+> I'll ask a few questions, show you what you may qualify for, and you decide if it makes sense. Fair?
+## Learn the reason
+- What made you look into this now?
+- Have you ever had to plan a funeral for someone close? What was that like for the family?
+- If something happened this month, who would handle the arrangements?
+- Is there money set aside, or would that person have to find it?
+## Learn the basics
+- Date of birth, state and tobacco use
+- Current coverage: company, amount and who gets paid
+- Health: heart, lungs, cancer, diabetes, medicines and recent hospital stays
+- A monthly amount that fits after rent, food and medicine
+## Explain it simply
+> This is a small whole life policy. If premiums are paid, the coverage stays in place. The benefit goes to the person you name, and they choose how to use it.
+> Some policies pay the full amount from day one. Others have a waiting period. I'll tell you which one this is before you decide.
+## Offer three options
+> Based on what you told me, here are three amounts: [low], [middle] and [high]. Which one covers what you want and stays comfortable every month?
+## Close
+> Let's put the application in. I'll read each question, and please answer exactly as it is, because the company checks.
+@ END
+=== FEX Lead Script #2
+A short call that books an appointment. Use it when the client has no time to talk.
+## Open
+> Hi [client name], [your name] here, licensed agent in [state]. You asked about help with final expense costs. I won't keep you long. I only need to set a time to go over your options.
+## Two quick questions
+- Is this for you, or for you and your spouse?
+- Do you have any coverage now, or would this be your first policy?
+## Set the time
+> It takes about 20 minutes. I have [day] at [time] or [day] at [time]. Which is easier for you?
+> Please have your medicine list and any current policy nearby. Is there someone who helps you with decisions like this? They're welcome to join.
+## Confirm
+> I have you down for [day] at [time] at this number. Write my name and number down: [your name], [your number]. If something changes, call me and we'll move it.
+## If they do not answer
+> Hi [client name], this is [your name], a licensed agent in [state], about the final expense information you asked for. My number is [your number]. I'll try you again [day].
+## Before the appointment
+- Send a reminder the day before, if the client agreed to texts
+- Check which carriers accept the client's age and state
+- Call on time
+@ OBJ
+=== VET Lead Script #1
+A full conversation for veterans and their families.
+## Open
+> Hi [client name], this is [your name], a licensed insurance agent in [state]. You answered an ad about life insurance for veterans. I want to be clear: I'm a private agent. I don't work for the VA or any government office. Do you have a few minutes?
+## Start with service
+- Which branch were you in, and when did you serve?
+- Thank you. Are you married? Do you have children or grandchildren at home?
+- Do you have coverage through the VA or a group plan? Do you know the amount and when it ends?
+## Find the gap
+- If you passed away, what income would your family lose?
+- What would they still have to pay: mortgage, car, medical bills?
+- Have you checked what burial benefits you may have? They depend on your record, so please confirm them with the VA directly.
+> So your family would need about [amount], and today they'd have about [amount]. Is that right?
+## Match the product
+- Final costs only: small whole life policy
+- Income or mortgage years: term policy
+- Lifelong coverage with cash value: permanent policy
+> I'm not here to replace benefits you earned. Keep them. We're only looking at what they don't cover.
+## Close
+> The option that fits best is [product] for [amount] at [premium] a month. Would you like to apply today?
+@ END
+=== VET Lead Script #2
+A short call that books a coverage review for a veteran.
+## Open
+> Hi [client name], [your name], a licensed private agent in [state]. You asked about life insurance options for veterans. I'm not with the VA. I'm calling to set up a coverage review with you.
+## What the review covers
+- What you have now and when it ends
+- What your family would need
+- What you may qualify for, and the monthly cost
+## Ask before booking
+- Do you have a policy or benefits letter you can keep nearby?
+- Will your spouse be part of the decision?
+> I have [day] at [time] or [day] at [time]. Which works?
+## If they say "the VA takes care of me"
+> Good, keep every benefit you have. Many people aren't sure of the amount or the end date. We can look at your letter together, and if you're covered, I'll tell you so.
+## Confirm
+> You're set for [day] at [time]. I'll call from [your number]. Thank you for your service, [client name].
+@ OBJ
+=== VET IUL Lead Script
+For veterans who want lifelong coverage and may want cash value too.
+## Open
+> Hi [client name], [your name], a licensed private agent in [state], not part of the VA. You asked about life insurance that can also build cash value. May I ask a few questions to see if it fits you?
+## Check the fit first
+- Is your main goal protection, savings, or both?
+- Do you have an emergency fund?
+- Do you have a pension, a TSP or another retirement account?
+- Could you pay this premium for many years, even in a tight month?
+> If money is tight or you need coverage for a few years only, a term policy may serve you better. I'd rather tell you that now.
+## Explain an IUL
+> An indexed universal life policy is life insurance first. Part of your premium pays for the insurance and policy charges. The rest goes to cash value, which may earn interest linked to a market index.
+> There is a cap on what you can earn and a floor on index losses. Charges still come out every month, so the cash value can go down.
+## Show the illustration
+- Read the guaranteed column first
+- Explain that the other columns are not promises
+- Show the surrender charge period
+- Explain that loans reduce the benefit and can end the policy
+## Close
+> Knowing the charges and the long commitment, does this still match your goal? If yes, we'll start the application. If not, let's look at term.
+@ END
+=== IUL Lead Script #1
+A first conversation about indexed universal life. The goal is to find out if it fits.
+## Open
+> Hi [client name], this is [your name], a licensed agent in [state]. You asked about life insurance with cash value. I'd like to learn your goal first, then explain how it works. Is this a good time?
+## Questions
+- What made you interested in this kind of policy?
+- Who depends on your income?
+- What coverage do you have, at work or on your own?
+- Are you already adding to a retirement plan? Do you get the full employer match?
+- How many years could you keep paying a premium?
+## Explain it in three parts
+- Protection: a death benefit for the people you name
+- Cash value: grows with interest linked to an index, with a cap and a floor
+- Cost: insurance and policy charges come out every month
+> You're not buying stocks and this isn't a bank account. It's life insurance with a cash value feature.
+## Check understanding
+> In your own words, what do you like about it, and what worries you?
+## Next step
+> I'll prepare an illustration for [amount] a month. Can we review it together on [day] at [time]?
+@ OBJ
+=== IUL Lead Script #2
+The illustration review. Use it after the first conversation.
+## Set the plan
+> Today we'll look at three things: what is guaranteed, what is not, and what happens if you stop paying. Stop me any time.
+## Page by page
+- Premium: the amount and how long it is planned
+- Death benefit: level or increasing, and why
+- Guaranteed values: what happens at the lowest rate and highest charges
+- Non-guaranteed values: an example, not a forecast
+- Charges: insurance cost, policy fees and surrender charges
+## Talk about access to cash value
+> You may be able to borrow against the cash value later. Loans charge interest and lower the benefit. If the policy ends with a loan open, you could owe taxes. Please ask a tax professional about your case.
+## Test the budget
+> If your income dropped for six months, could you keep this going? If not, let's lower the premium now.
+## Decide
+> You've seen the good and the bad. Do you want to apply for this amount, change it, or take a day to think?
+@ END
+=== IUL Lead Script #3
+A follow-up call for a client who saw the illustration and did not decide.
+## Open
+> Hi [client name], [your name] here. We looked at your illustration on [day]. I'm calling to answer questions, not to rush you. What stayed on your mind?
+## Find the real question
+- Is it the monthly cost?
+- Is it how the cash value works?
+- Is it that you want to talk with someone first?
+- Is it that you don't need it now?
+## Answer by reason
+- Cost: show a lower premium or a term policy
+- How it works: go back to the guaranteed column and use one example
+- Another person: set a call with both of them
+- Not now: ask for a date and respect it
+> Would it help if I showed you this next to a simple term policy, so you can compare?
+## Close or let go
+> We have three choices: start the application, change the plan, or close your file for now. Which one feels right?
+> Thank you for being direct. If anything changes, my number is [your number].
+@ OBJ
+=== Mortgage Protection Lead Script #1
+A full conversation for homeowners who want their family to keep the house.
+## Open
+> Hi [client name], [your name], a licensed agent in [state]. You asked for information on protecting your mortgage. I'm an independent agent and I don't work for your lender. Do you have a few minutes?
+## The house
+- How much is left on the mortgage, and for how many years?
+- What is the monthly payment with taxes and insurance?
+- Whose names are on the loan?
+## The people
+- Who lives in the home with you?
+- If one income stopped, how long could the other one make the payment?
+- Would the family want to stay or sell?
+## Explain the choices
+- Term policy for the years left on the loan, with a benefit that stays level
+- Smaller policy that covers one or two years of payments
+- Permanent policy if they also want coverage after the loan ends
+> The money goes to the person you name, not to the bank. They can pay the house, or use it for something more urgent.
+## Close
+> For [amount] over [years] years, the cost is about [premium] a month, subject to approval. Does that protect what you want to protect?
+@ END
+=== Mortgage Protection Lead Script #2
+A short call that books an appointment with a homeowner.
+## Open
+> Hi [client name], [your name], a licensed agent in [state]. You asked how to protect your home if something happened to you. I'm not calling from your bank. I just need a time to review it with you.
+## Two questions
+- About how much is left on the loan?
+- Is it you alone on the mortgage, or two of you?
+## Book it
+> It works best with both owners on the call. I have [day] at [time] or [day] at [time]. Which one is better?
+> Please keep your mortgage statement and any life policy nearby.
+## If they say "I have insurance through the lender"
+> That may be fine. Let's check who gets the money, whether the amount goes down each year, and what happens if you refinance. If it does the job, keep it.
+## Confirm
+> [Day] at [time], at this number. I'm [your name], [your number].
+@ OBJ
+=== Aged Lead Script
+For people who asked about coverage more than 45 days ago. Expect them not to remember.
+## Open
+> Hi [client name], this is [your name], a licensed agent in [state]. A while back you asked for information about life insurance. You may not remember, and that's fine. I'm calling to see if you ever got it taken care of.
+## If they already bought
+> Good for you. Would you like a free second look to confirm it does what you expected? If it's a good policy, I'll tell you to keep it.
+## If they never did
+- What were you looking for at the time?
+- What stopped you: price, health or timing?
+- Has anything changed since then: family, home, job or health?
+> Let's do this: give me ten minutes, and I'll tell you what is possible today.
+## If they do not remember
+> No problem. Were you looking for something for final costs, for your home, or for your family's income?
+## If they ask you to stop calling
+> Of course. I'll take you off my list right now. Have a good day.
+## Work the list well
+- Check the do-not-call lists before you dial
+- Try different times of day instead of many calls in a row
+- Write a note after every call
+- Stop when someone asks you to stop
+@ OBJ
+=== FEX Script #1 - Spanish
+Conversación completa por teléfono para gastos finales, desde el saludo hasta la solicitud.
+## Inicio
+> Hola, ¿hablo con [nombre del cliente]? Soy [su nombre], agente con licencia en [estado]. Usted pidió información sobre cobertura para gastos finales y le llamo para explicársela. ¿Puede hablar ahora?
+> Le haré unas preguntas, le diré para qué podría calificar y usted decide. ¿Le parece bien?
+## El motivo
+- ¿Qué le hizo buscar esto ahora?
+- ¿Le ha tocado organizar un funeral? ¿Cómo fue para la familia?
+- Si pasara algo este mes, ¿quién se encargaría de todo?
+- ¿Hay dinero guardado o esa persona tendría que conseguirlo?
+## Datos básicos
+- Fecha de nacimiento, estado y uso de tabaco
+- Cobertura actual: compañía, cantidad y beneficiario
+- Salud: corazón, pulmones, cáncer, diabetes, medicinas y hospitalizaciones recientes
+- Cantidad mensual que puede pagar después de renta, comida y medicinas
+## Explicación sencilla
+> Es una póliza pequeña de vida entera. Mientras se paguen las primas, la cobertura sigue. El beneficio lo recibe la persona que usted elija, y esa persona decide cómo usarlo.
+> Algunas pólizas pagan todo desde el primer día y otras tienen un período de espera. Le diré cuál es esta antes de que decida.
+## Tres opciones
+> Con lo que me contó, tenemos tres cantidades: [baja], [media] y [alta]. ¿Cuál cubre lo que quiere y le queda cómoda cada mes?
+## Cierre
+> Vamos a llenar la solicitud. Le leeré cada pregunta. Conteste tal como es, porque la compañía lo revisa.
+@ FIN
+=== FEX Lead Script #2 - Spanish
+Llamada corta para hacer una cita cuando el cliente no tiene tiempo.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado]. Usted pidió información sobre gastos finales. No le quito mucho tiempo, solo quiero fijar una hora para revisar sus opciones.
+## Dos preguntas
+- ¿Es para usted o también para su pareja?
+- ¿Ya tiene alguna cobertura o sería la primera?
+## La cita
+> Toma unos 20 minutos. Tengo el [día] a las [hora] o el [día] a las [hora]. ¿Cuál le conviene?
+> Tenga a mano su lista de medicinas y cualquier póliza que tenga. Si alguien le ayuda con estas decisiones, también puede estar en la llamada.
+## Confirmación
+> Queda para el [día] a las [hora], a este número. Anote mi nombre y teléfono: [su nombre], [su número]. Si algo cambia, me llama y la movemos.
+## Si no contesta
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado], por la información de gastos finales que pidió. Mi número es [su número]. Le llamo de nuevo el [día].
+## Antes de la cita
+- Mande un recordatorio el día anterior, si el cliente aceptó mensajes
+- Revise qué compañías aceptan su edad y su estado
+- Llame a la hora acordada
+@ DUDAS
+=== VET Lead Script #1 - Spanish
+Conversación completa para veteranos y sus familias.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente de seguros con licencia en [estado]. Usted respondió a un anuncio sobre seguro de vida para veteranos. Le aclaro algo: soy agente privado, no trabajo para el VA ni para el gobierno. ¿Tiene unos minutos?
+## Su servicio
+- ¿En qué rama sirvió y en qué años?
+- Gracias. ¿Está casado o casada? ¿Tiene hijos o nietos en casa?
+- ¿Tiene cobertura del VA o de un grupo? ¿Sabe la cantidad y cuándo termina?
+## Lo que falta cubrir
+- Si usted faltara, ¿qué ingreso perdería su familia?
+- ¿Qué tendrían que seguir pagando: casa, auto, cuentas médicas?
+- ¿Ha revisado sus beneficios de entierro? Dependen de su historial, así que confírmelos con el VA.
+> Entonces su familia necesitaría unos [cantidad] y hoy tendría unos [cantidad]. ¿Es correcto?
+## El producto adecuado
+- Solo gastos finales: vida entera pequeña
+- Años de ingreso o de hipoteca: póliza a término
+- Cobertura de por vida con valor en efectivo: póliza permanente
+> No vengo a reemplazar beneficios que usted se ganó. Consérvelos. Solo vemos lo que no cubren.
+## Cierre
+> Lo que mejor le queda es [producto] por [cantidad], a [prima] al mes. ¿Quiere hacer la solicitud hoy?
+@ FIN
+=== VET Lead Script #2 - Spanish
+Llamada corta para agendar una revisión de cobertura con un veterano.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente privado con licencia en [estado]. Pidió información sobre seguro de vida para veteranos. No soy del VA. Le llamo para agendar una revisión de su cobertura.
+## Qué vamos a revisar
+- Lo que tiene hoy y cuándo termina
+- Lo que su familia necesitaría
+- Para qué podría calificar y cuánto costaría al mes
+## Antes de agendar
+- ¿Tiene a mano su póliza o su carta de beneficios?
+- ¿Su pareja participa en la decisión?
+> Tengo el [día] a las [hora] o el [día] a las [hora]. ¿Cuál prefiere?
+## Si dice "el VA me cubre"
+> Muy bien, conserve todos sus beneficios. Muchas personas no están seguras de la cantidad ni de la fecha en que terminan. Revisamos su carta juntos y, si está cubierto, se lo digo.
+## Confirmación
+> Queda para el [día] a las [hora]. Le llamo desde el [su número]. Gracias por su servicio, [nombre del cliente].
+@ DUDAS
+=== VET IUL Lead Script - Spanish
+Para veteranos que buscan cobertura de por vida y quizá valor en efectivo.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente privado con licencia en [estado]; no soy del VA. Pidió información sobre un seguro de vida que también puede acumular valor en efectivo. ¿Le hago unas preguntas para ver si le conviene?
+## Primero, si le conviene
+- ¿Busca protección, ahorro o las dos cosas?
+- ¿Tiene un fondo para emergencias?
+- ¿Tiene pensión, TSP u otra cuenta de retiro?
+- ¿Podría pagar esta prima por muchos años, incluso en un mes difícil?
+> Si el dinero está justo o solo necesita cobertura por unos años, una póliza a término puede servirle más. Prefiero decírselo ahora.
+## Qué es un IUL
+> Es, ante todo, un seguro de vida. Una parte de la prima paga el seguro y los cargos. El resto va al valor en efectivo, que puede ganar intereses ligados a un índice del mercado.
+> Hay un tope a la ganancia y un piso para las pérdidas del índice. Los cargos se cobran cada mes, así que el valor en efectivo puede bajar.
+## La ilustración
+- Lea primero la columna garantizada
+- Explique que las otras columnas no son promesas
+- Muestre el período de cargos por cancelación
+- Explique que los préstamos reducen el beneficio y pueden terminar la póliza
+## Cierre
+> Ya conoce los cargos y el compromiso a largo plazo. ¿Sigue siendo lo que busca? Si es así, empezamos la solicitud. Si no, vemos una póliza a término.
+@ FIN
+=== IUL Lead Script #1 - Spanish
+Primera conversación sobre IUL. El objetivo es saber si le conviene al cliente.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado]. Pidió información sobre un seguro de vida con valor en efectivo. Primero quiero conocer su meta y luego le explico cómo funciona. ¿Es buen momento?
+## Preguntas
+- ¿Qué le interesó de este tipo de póliza?
+- ¿Quién depende de su ingreso?
+- ¿Qué cobertura tiene, en el trabajo o por su cuenta?
+- ¿Aporta a un plan de retiro? ¿Recibe todo lo que pone su empleador?
+- ¿Cuántos años podría mantener el pago?
+## Tres partes
+- Protección: un beneficio para las personas que usted elija
+- Valor en efectivo: crece con intereses ligados a un índice, con tope y piso
+- Costo: los cargos del seguro y de la póliza se cobran cada mes
+> No está comprando acciones y no es una cuenta de banco. Es un seguro de vida con valor en efectivo.
+## Confirme que se entendió
+> En sus palabras, ¿qué le gusta y qué le preocupa?
+## Siguiente paso
+> Le preparo una ilustración con [cantidad] al mes. ¿La revisamos el [día] a las [hora]?
+@ DUDAS
+=== IUL Lead Script #2 - Spanish
+Revisión de la ilustración, después de la primera conversación.
+## El plan de hoy
+> Vamos a ver tres cosas: qué está garantizado, qué no lo está y qué pasa si deja de pagar. Pregúnteme cuando quiera.
+## Página por página
+- Prima: cantidad y años planeados
+- Beneficio por fallecimiento: nivelado o creciente, y por qué
+- Valores garantizados: qué pasa con la tasa más baja y los cargos más altos
+- Valores no garantizados: un ejemplo, no un pronóstico
+- Cargos: costo del seguro, cuotas y cargos por cancelación
+## Uso del valor en efectivo
+> Más adelante quizá pueda pedir un préstamo sobre el valor en efectivo. Ese préstamo cobra intereses y reduce el beneficio. Si la póliza termina con un préstamo pendiente, podría deber impuestos. Consulte su caso con un profesional de impuestos.
+## El presupuesto
+> Si su ingreso bajara por seis meses, ¿podría seguir pagando? Si no, bajemos la prima desde ahora.
+## La decisión
+> Ya vio lo bueno y lo malo. ¿Quiere solicitar esta cantidad, cambiarla o pensarlo un día?
+@ FIN
+=== IUL Lead Script #3 - Spanish
+Seguimiento para quien ya vio la ilustración y no decidió.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre]. Vimos su ilustración el [día]. Le llamo para resolver dudas, no para presionar. ¿Qué se quedó pensando?
+## La duda real
+- ¿Es el pago mensual?
+- ¿Es cómo funciona el valor en efectivo?
+- ¿Quiere hablarlo antes con alguien?
+- ¿No lo necesita por ahora?
+## Responda según el motivo
+- Pago: muestre una prima menor o una póliza a término
+- Funcionamiento: vuelva a la columna garantizada con un solo ejemplo
+- Otra persona: agende una llamada con los dos
+- Ahora no: pida una fecha y respétela
+> ¿Le ayudaría verlo al lado de una póliza a término sencilla, para comparar?
+## Cierre
+> Tenemos tres caminos: empezar la solicitud, cambiar el plan o cerrar su expediente por ahora. ¿Cuál prefiere?
+> Gracias por ser claro conmigo. Si algo cambia, mi número es [su número].
+@ DUDAS
+=== Mortgage Protection Lead Script #1 - Spanish
+Conversación completa para dueños de casa que quieren que su familia la conserve.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado]. Pidió información para proteger su hipoteca. Soy independiente y no trabajo para su banco. ¿Tiene unos minutos?
+## La casa
+- ¿Cuánto debe de la hipoteca y cuántos años le quedan?
+- ¿Cuánto paga al mes con impuestos y seguro?
+- ¿Quiénes están en el préstamo?
+## Las personas
+- ¿Quién vive con usted?
+- Si faltara un ingreso, ¿cuánto tiempo podría pagar la otra persona?
+- ¿La familia querría quedarse o vender?
+## Las opciones
+- Póliza a término por los años que quedan, con beneficio nivelado
+- Póliza menor que cubra uno o dos años de pagos
+- Póliza permanente si también quieren cobertura después de pagar la casa
+> El dinero lo recibe la persona que usted elija, no el banco. Puede pagar la casa o usarlo en algo más urgente.
+## Cierre
+> Por [cantidad] a [años] años, el costo es de unos [prima] al mes, sujeto a aprobación. ¿Eso protege lo que usted quiere proteger?
+@ FIN
+=== Mortgage Protection Lead Script #2 - Spanish
+Llamada corta para hacer una cita con un dueño de casa.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado]. Preguntó cómo proteger su casa si a usted le pasara algo. No llamo de su banco. Solo necesito una hora para revisarlo con usted.
+## Dos preguntas
+- ¿Cuánto le queda por pagar, más o menos?
+- ¿Está solo en la hipoteca o son dos?
+## La cita
+> Es mejor que estén los dos dueños en la llamada. Tengo el [día] a las [hora] o el [día] a las [hora]. ¿Cuál le queda mejor?
+> Tenga a mano su estado de cuenta de la hipoteca y cualquier póliza de vida.
+## Si dice "ya tengo seguro con el banco"
+> Puede estar bien. Revisemos quién recibe el dinero, si la cantidad baja cada año y qué pasa si refinancia. Si cumple, consérvelo.
+## Confirmación
+> El [día] a las [hora], a este número. Soy [su nombre], [su número].
+@ DUDAS
+=== Aged Lead Script - Spanish
+Para personas que pidieron información hace más de 45 días. Es normal que no se acuerden.
+## Inicio
+> Hola, [nombre del cliente]. Soy [su nombre], agente con licencia en [estado]. Hace un tiempo pidió información sobre seguro de vida. Quizá no se acuerde, y no pasa nada. Le llamo para saber si ya lo resolvió.
+## Si ya compró
+> Qué bueno. ¿Quiere que revisemos sin costo si hace lo que usted esperaba? Si es una buena póliza, le diré que la conserve.
+## Si no compró
+- ¿Qué buscaba en ese momento?
+- ¿Qué lo detuvo: el precio, la salud o el tiempo?
+- ¿Ha cambiado algo desde entonces: familia, casa, trabajo o salud?
+> Hagamos esto: deme diez minutos y le digo qué es posible hoy.
+## Si no se acuerda
+> No hay problema. ¿Buscaba algo para gastos finales, para su casa o para el ingreso de su familia?
+## Si pide que no le llamen
+> Claro. Lo quito de mi lista ahora mismo. Que tenga buen día.
+## Cómo trabajar la lista
+- Revise las listas de no llamar antes de marcar
+- Pruebe distintas horas en lugar de muchas llamadas seguidas
+- Escriba una nota después de cada llamada
+- Pare cuando alguien le pida parar
+@ DUDAS
+=== IUL Terminology
+Plain-language meanings for the words clients ask about most.
+## The policy
+* Death benefit | Money paid to the beneficiary when the insured person dies.
+* Beneficiary | The person or trust that receives the benefit.
+* Premium | What you pay. Some policies let you change the amount within limits.
+* Rider | An added feature, such as access to part of the benefit after a serious illness. It may cost extra.
+* Underwriting | How the company reviews health, age and history before it approves a policy.
+## The cash value
+* Cash value | The part of the policy that can grow and that you may borrow against.
+* Index | A list of investments, such as a stock index, used to work out interest. You do not own those investments.
+* Cap | The most interest you can be credited in a period.
+* Floor | The least interest you can be credited in a period, often 0%. Charges can still lower your cash value.
+* Participation rate | The share of the index gain used to work out your interest.
+* Spread | A percentage taken off the index gain before interest is credited.
+* Segment | The period used to measure the index, often one year.
+## Costs and limits
+* Cost of insurance | The monthly charge for the coverage. It usually rises with age.
+* Surrender charge | A charge if you cancel or take out money in the early years.
+* Surrender value | What you would receive if you cancelled today.
+* Policy loan | Money borrowed against the cash value. It charges interest and lowers the benefit.
+* Lapse | When the policy ends because there is not enough money to cover its charges.
+* MEC | Modified endowment contract. A policy funded too fast, with different tax rules for loans and withdrawals.
+* Illustration | A document with examples of how the policy could perform. Only the guaranteed column is guaranteed.
+## Reminder
+Each company uses its own definitions. The policy contract decides what applies.
+=== IUL Terminology - Spanish
+Explicación sencilla de las palabras que más preguntan los clientes.
+## La póliza
+* Beneficio por fallecimiento (death benefit) | Dinero que recibe el beneficiario cuando muere la persona asegurada.
+* Beneficiario (beneficiary) | La persona o fideicomiso que recibe el beneficio.
+* Prima (premium) | Lo que usted paga. Algunas pólizas permiten cambiar la cantidad dentro de ciertos límites.
+* Cláusula adicional (rider) | Una función extra, como usar parte del beneficio por una enfermedad grave. Puede costar más.
+* Evaluación (underwriting) | La revisión de salud, edad e historial antes de aprobar la póliza.
+## El valor en efectivo
+* Valor en efectivo (cash value) | La parte de la póliza que puede crecer y sobre la que quizá pueda pedir un préstamo.
+* Índice (index) | Una lista de inversiones que sirve para calcular intereses. Usted no es dueño de esas inversiones.
+* Tope (cap) | El máximo interés que se acredita en un período.
+* Piso (floor) | El mínimo interés que se acredita en un período, a menudo 0%. Los cargos aún pueden bajar el valor en efectivo.
+* Tasa de participación (participation rate) | La parte de la ganancia del índice que se usa para calcular su interés.
+* Margen (spread) | Un porcentaje que se resta a la ganancia del índice antes de acreditar intereses.
+* Segmento (segment) | El período en que se mide el índice, a menudo un año.
+## Costos y límites
+* Costo del seguro (cost of insurance) | El cargo mensual por la cobertura. Suele subir con la edad.
+* Cargo por cancelación (surrender charge) | Un cargo si cancela o retira dinero en los primeros años.
+* Valor de rescate (surrender value) | Lo que recibiría si cancelara hoy.
+* Préstamo de póliza (policy loan) | Dinero prestado sobre el valor en efectivo. Cobra intereses y reduce el beneficio.
+* Caducidad (lapse) | Cuando la póliza termina porque no alcanza para cubrir sus cargos.
+* MEC | Contrato de dotación modificado. Una póliza que recibió dinero demasiado rápido y tiene otras reglas de impuestos.
+* Ilustración (illustration) | Documento con ejemplos de cómo podría comportarse la póliza. Solo la columna garantizada está garantizada.
+## Recuerde
+Cada compañía usa sus propias definiciones. Lo que vale es el contrato de la póliza.
+=== Financial Inventory
+A worksheet to fill in with the client. It shows what the family has, owes and would need.
+## Household
+_ Client name | Date of birth | Phone
+_ Spouse or partner | Date of birth | Phone
+_ Children and ages | State | Date of this review
+## Monthly money
+% Item | Client | Spouse | Total
+% Take-home income
+% Mortgage or rent
+% Food and utilities
+% Car and transport
+% Debt payments
+% Insurance premiums
+% Left over each month
+## What the family owns and owes
+% Item | Amount | Company or bank | Notes
+% Checking and savings
+% Retirement accounts
+% Home value
+% Mortgage balance
+% Car loans
+% Credit cards
+% Other debt
+## Life insurance today
+% Insured person | Company | Amount and type | End date
+%
+%
+%
+## What the family would need
+% Need | Amount
+% Final expenses
+% Debts to pay off
+% Home
+% Income for ___ years
+% Education
+% Total need
+% Less savings and current coverage
+% Amount to cover
+## Privacy
+Do not write Social Security, bank or card numbers on this sheet. Keep it in a safe place.
+=== Activity Tracker
+Write down each day's numbers. At the end of the week, use the totals to see where to improve.
+## This week
+_ Agent | Week of | Weekly goal (AP)
+% Activity | Mon | Tue | Wed | Thu | Fri | Sat | Total
+% Dials
+% Contacts
+% Appointments set
+% Appointments kept
+% Applications
+% Policies sold
+% AP sold ($)
+% Lead cost ($)
+% Follow-ups done
+## Weekly ratios
+% Ratio | How to work it out | Result
+% Contact rate | Contacts ÷ dials
+% Booking rate | Appointments set ÷ contacts
+% Show rate | Appointments kept ÷ appointments set
+% Close rate | Policies sold ÷ appointments kept
+% Cost per sale | Lead cost ÷ policies sold
+## Review
+_ What worked
+_ What to change next week
+_ Calls I must return

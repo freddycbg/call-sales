@@ -1,0 +1,28 @@
+=== END
+## Before you hang up
+- Read back the name, address, beneficiary, amount and premium
+- Say whether there is a waiting period
+- Explain that coverage starts only when the company approves it and the first payment clears
+- Tell the client about the free-look period in their state
+- Give your name, license number and phone
+=== OBJ
+## Common answers
+? "I need to think about it." | Of course. What part would you like to think over: the cost, the coverage or the timing?
+? "It costs too much." | Let's set the budget first. What amount would never be a problem for you?
+? "Send me something in the mail." | I can send a summary. To make it about you and not general, may I ask two questions?
+? "I have coverage at work." | That's a good start. Do you know what happens to it if you leave the job?
+? "Take me off your list." | I will do that now. Thank you for telling me.
+=== FIN
+## Antes de colgar
+- Repita nombre, dirección, beneficiario, cantidad y prima
+- Diga si hay período de espera
+- Explique que la cobertura empieza solo cuando la compañía la aprueba y se cobra el primer pago
+- Explique el período de revisión gratuita (free look) de su estado
+- Dé su nombre, número de licencia y teléfono
+=== DUDAS
+## Respuestas a dudas comunes
+? "Tengo que pensarlo." | Claro. ¿Qué parte quiere pensar: el costo, la cobertura o el momento?
+? "Es muy caro." | Empecemos por el presupuesto. ¿Qué cantidad nunca sería un problema para usted?
+? "Mándeme algo por correo." | Le puedo mandar un resumen. Para que sea sobre usted y no algo general, ¿le hago dos preguntas?
+? "Tengo seguro en el trabajo." | Es un buen comienzo. ¿Sabe qué pasa con él si deja ese empleo?
+? "Quíteme de su lista." | Lo hago ahora mismo. Gracias por decírmelo.
