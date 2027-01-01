@@ -4,8 +4,9 @@
   "scripts": {
     "docs": "node build-docs.js",
     "build": "python3 build.py",
-    "test": "node test/flow.js",
-    "test:live": "node test/live.js"
+    "test": "node test/flow.js && node test/hours.js",
+    "test:live": "node test/live.js",
+    "test:prod": "node test/prod.js"
   },
   "devDependencies": {
     "@phosphor-icons/core": "2.1.1",
