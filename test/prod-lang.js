@@ -1,6 +1,6 @@
 // Language check on the live site. Env: SITE, ADMIN, PASS (temporary admin), NEWPASS. Creates prueba-idioma@example.com; remove it afterwards.
 const {chromium}=require('playwright');const{SITE,ADMIN,PASS,NEWPASS}=process.env,E='prueba-idioma@example.com';let bad=0;const ok=(n,v)=>{console.log(v?'PASS':'FAIL',n);if(!v)bad++};
-(async()=>{const b=await chromium.launch(),errs=[];const open=async(w=1440)=>{const p=await(await b.newContext({viewport:{width:w,height:900}})).newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errs.push(e.message));return p},lg=p=>p.evaluate(()=>document.documentElement.lang);
+(async()=>{const px=process.env.HTTPS_PROXY,b=await chromium.launch(px?{proxy:{server:px}}:{}),errs=[];const open=async(w=1440)=>{const p=await(await b.newContext({viewport:{width:w,height:900}})).newPage();p.setDefaultTimeout(15000);p.on('pageerror',e=>errs.push(e.message));return p},lg=p=>p.evaluate(()=>document.documentElement.lang);
 const login=async(p,e,w)=>{await p.goto(SITE+'/#dashboard');await p.fill('#lgE',e);await p.fill('#lgP',w);await p.click('#lgB');await p.waitForSelector('.kp')};
 const PAGES=['dashboard','profile','replacements','resources','orders','leads','pipeline','conversations','calendar','tasks','spam','funnel','performance','analytics','history'];
 const ES=/[áéíóúñ¿¡]|\b(de|los|las|para|sin|hoy|tus?|agente|llamadas?|citas?|ventas?|todos?|estado|fuente|fecha)\b/i,EN=/\b(the|your|of|with|calls|date|name|status|today|search|lead type|source|actions|showing|no results)\b/i;

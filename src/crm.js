@@ -34,8 +34,9 @@ async function pull(t,f=q=>q){const out=[];for(let i=0;;i+=1000){const{data,erro
 async function load(){if(!sb)return;const r=await Promise.all(TABLES.map(t=>pull(t)));TABLES.forEach((t,i)=>D[t]=r[i]);const first=!D.me;D.me=D.profiles.find(p=>p.id==D.uid)||null;if(D.me){if(first)setLang(D.me.lang);else D.me.lang=lang}}
 async function reload1(id){if(!sb)return;const K=['attempts','status_history','notes','sales'];const [l,...k]=await Promise.all([pull('leads',q=>q.eq('id',id)),...K.map(t=>pull(t,q=>q.eq('lead_id',id)))]);
 D.leads=D.leads.filter(x=>x.id!=id).concat(l);K.forEach((t,i)=>D[t]=D[t].filter(x=>x.lead_id!=id).concat(k[i]))}
-let busy=false;
-async function act(f,a,msg,id){if(busy)return;busy=true;try{let d;if(sb){const r=await sb.rpc(f,a);if(r.error)throw Error(r.error.message);d=r.data;await(id?reload1(id):load())}else d=M[f](a);render();if(cur&&$('#st').open)drawL();if(msg)toast(typeof msg=='function'?msg(d):msg);return d??true}catch(e){toast(e.message)}finally{busy=false}}
+/* One action at a time. A second click on the same action is ignored; a different one waits its turn. */
+let busy=false;const line=new Set;
+async function act(f,a,msg,id){if(line.has(f))return;line.add(f);while(busy)await new Promise(r=>setTimeout(r,50));busy=true;try{let d;if(sb){const r=await sb.rpc(f,a);if(r.error)throw Error(r.error.message);d=r.data;await(id?reload1(id):load())}else d=M[f](a);render();if(cur&&$('#st').open)drawL();if(msg)toast(typeof msg=='function'?msg(d):msg);return d??true}catch(e){toast(e.message)}finally{busy=false;line.delete(f)}}
 /* In-memory copy of the database rules, used when no database is connected. */
 let nid=1;const now=()=>new Date().toISOString(),die=m=>{throw Error(m)};
 const Z=Object.fromEntries(Object.entries({'America/New_York':'CT DE DC GA ME MD MA NH NJ NY NC OH PA RI SC VT VA WV','America/Chicago':'AL AR IL IA LA MN MS MO OK WI','America/Denver':'CO MT NM UT WY','America/Los_Angeles':'CA NV WA','America/Phoenix':'AZ','America/Anchorage':'AK','Pacific/Honolulu':'HI','America/New_York,America/Chicago':'FL IN KY MI','America/Chicago,America/New_York':'TN','America/Chicago,America/Denver':'KS NE ND SD TX','America/Denver,America/Los_Angeles':'ID','America/Los_Angeles,America/Denver':'OR'}).flatMap(([z,s])=>s.split(' ').map(c=>[c,z.split(',')])));
