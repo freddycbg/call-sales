@@ -1,8 +1,6 @@
 // Receives one hot lead as JSON or form data. The caller must send the secret in the x-webhook-secret header.
 import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const hash = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
-const same = async (a: string, b: string) => { const [x, y] = await Promise.all([hash(a), hash(b)]); let d = 0; x.forEach((v, i) => d |= v ^ y[i]); return d === 0; };
 const reply = (status: number, body: unknown) => Response.json(body, { status });
 // Accepted field names, in English and Spanish.
 const NAMES: Record<string, string[]> = {
@@ -12,8 +10,9 @@ const NAMES: Record<string, string[]> = {
 };
 Deno.serve(async (req) => {
   if (req.method !== "POST") return reply(405, { error: "Use POST" });
-  const secret = Deno.env.get("LEAD_WEBHOOK_SECRET");
-  if (!secret || !(await same(req.headers.get("x-webhook-secret") ?? "", secret))) return reply(401, { error: "Unauthorized" });
+  const { data: good, error: e0 } = await db.rpc("check_secret", { p_name: "lead_webhook", p_value: req.headers.get("x-webhook-secret") ?? "" });
+  if (e0) { console.error("check_secret failed", e0.code); return reply(500, { error: "Lead not saved" }); }
+  if (good !== true) return reply(401, { error: "Unauthorized" });
   let raw: Record<string, unknown>;
   try {
     raw = (req.headers.get("content-type") ?? "").includes("json") ? await req.json() : Object.fromEntries(await req.formData());

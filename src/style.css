@@ -233,3 +233,4 @@ dialog{border:0;padding:0;border-radius:16px;overflow:hidden;color:var(--ink);ba
 @media(max-width:960px){.rk.n4{grid-template-columns:repeat(4,minmax(150px,1fr))}.rk.n3{grid-template-columns:repeat(3,minmax(190px,1fr))}.cars{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.chks{grid-template-columns:minmax(0,1fr)}.chks .w{grid-column:auto}.ftc dl{grid-template-columns:minmax(0,1fr)}}
 @media print{.side,.bar,.tb,.srch{display:none!important}#app{display:block!important}}
+.gate .lnk{background:none;border:0;padding:6px;color:var(--mid);text-decoration:underline;cursor:pointer;justify-self:center}

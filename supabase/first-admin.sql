@@ -1,3 +1,3 @@
--- Run once in the Supabase SQL editor, after creating your user in Authentication > Users.
-update public.profiles set role = 'admin', active = true
-where id = (select id from auth.users where lower(email) = lower('TU_CORREO'));
+-- Lets one admin email in. Run it in the Supabase SQL editor and, within the hour,
+-- create that user in Authentication > Users. Needed only on a new installation.
+select public.allow_account('TU_CORREO', 'TU_NOMBRE', 'admin');

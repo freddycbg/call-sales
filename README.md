@@ -13,9 +13,9 @@ CRM de ventas telefónicas con la tienda y el panel de $10K Month.
 
 ## Puesta en marcha
 
-1. Aplicar `supabase/migrations/` y desplegar las dos funciones. `lead-webhook` va sin verificación de JWT y necesita el secreto `LEAD_WEBHOOK_SECRET`.
-2. En Supabase, desactivar el registro público.
-3. Crear el usuario administrador en Authentication > Users y ejecutar `supabase/first-admin.sql` con su correo.
+1. Aplicar `supabase/migrations/` y desplegar las dos funciones. Las dos van sin verificación de JWT porque comprueban el acceso ellas mismas. La clave del webhook se guarda en Supabase Vault con el nombre `lead_webhook`.
+2. El registro público está cerrado por la base: solo entra un correo que el admin autoriza. Conviene desactivarlo también en Authentication.
+3. Ejecutar `supabase/first-admin.sql` con el correo del administrador y crear ese usuario en Authentication > Users. Poner el enlace de la página en Authentication > URL Configuration, para que funcione «Olvidé mi contraseña».
 4. Conectar el repo en Netlify con las dos variables. `netlify.toml` hace el resto.
 
 ## Webhook

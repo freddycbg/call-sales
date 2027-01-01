@@ -83,13 +83,26 @@ $$ select exists (select 1 from public.profiles where id = auth.uid() and active
 create function private.sees(p_lead bigint) returns boolean language sql stable security definer set search_path = '' as
 $$ select private.is_admin() or (private.is_active() and exists (select 1 from public.leads where id = p_lead and assigned_to = auth.uid())) $$;
 
--- New accounts start inactive unless the server created them with a role, so an open sign-up sees nothing.
+-- Closed sign-up: an account is accepted only if the server allowed that email in the last hour.
+create table private.allowed_accounts (email text primary key, name text not null, role text not null check (role in ('admin','agent')), at timestamptz not null default now());
+create function public.allow_account(p_email text, p_name text, p_role text default 'agent') returns void language sql security definer set search_path = '' as $$
+  insert into private.allowed_accounts (email, name, role) values (lower(trim(p_email)), trim(p_name), p_role)
+  on conflict (email) do update set name = excluded.name, role = excluded.role, at = now() $$;
 create function private.new_user() returns trigger language plpgsql security definer set search_path = '' as $$
+declare a private.allowed_accounts;
 begin
-  insert into public.profiles (id, name, email, role, active) values (new.id, coalesce(new.raw_user_meta_data->>'name',''), new.email,
-    case when new.raw_app_meta_data->>'crm_role' = 'admin' then 'admin' else 'agent' end,
-    coalesce(new.raw_app_meta_data->>'crm_role' in ('admin','agent'), false));
+  delete from private.allowed_accounts where email = lower(new.email) and at > now() - interval '1 hour' returning * into a;
+  if a.email is null then raise exception 'Registro cerrado'; end if;
+  insert into public.profiles (id, name, email, role, active) values (new.id, a.name, a.email, a.role, true);
   return new;
+end $$;
+-- Compares a value with a secret kept in Supabase Vault, without returning the secret.
+create function public.check_secret(p_name text, p_value text) returns boolean language plpgsql security definer set search_path = '' as $$
+declare ok boolean;
+begin
+  if p_name not in ('lead_webhook','crm_setup') or coalesce(p_value,'') = '' then return false; end if;
+  select exists (select 1 from vault.decrypted_secrets where name = p_name and sha256(convert_to(decrypted_secret,'UTF8')) = sha256(convert_to(p_value,'UTF8'))) into ok;
+  return ok;
 end $$;
 create trigger crm_new_user after insert on auth.users for each row execute function private.new_user();
 
@@ -313,7 +326,9 @@ revoke execute on function public.ingest_lead(jsonb), public.add_lead(jsonb), pu
   public.set_status(bigint,public.lead_status,timestamptz), public.log_attempt(bigint,text,text,int), public.add_note(bigint,text), public.set_next_call(bigint,timestamptz),
   public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.set_appt_result(bigint,text), public.save_details(jsonb), public.delete_test_data() from public, anon, authenticated;
 grant execute on function public.ingest_lead(jsonb) to service_role;
-grant select, update on public.profiles to service_role;
+grant select on public.profiles to service_role;
+revoke execute on function public.allow_account(text,text,text), public.check_secret(text,text) from public, anon, authenticated;
+grant execute on function public.allow_account(text,text,text), public.check_secret(text,text) to service_role;
 grant execute on function public.add_lead(jsonb), public.import_leads(jsonb,text,text,uuid[],boolean,text,numeric), public.assign_leads(bigint[],uuid[]),
   public.set_status(bigint,public.lead_status,timestamptz), public.log_attempt(bigint,text,text,int), public.add_note(bigint,text), public.set_next_call(bigint,timestamptz),
   public.register_sale(bigint,text,numeric,date), public.set_active(uuid,boolean), public.set_appt_result(bigint,text), public.save_details(jsonb), public.delete_test_data() to authenticated;

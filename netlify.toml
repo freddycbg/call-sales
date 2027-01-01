@@ -2,6 +2,9 @@
   command = "npm install && NODE_MODULES=node_modules OUT=dist sh -c 'mkdir -p dist && cp -r docs dist/ && python3 build.py'"
   publish = "dist"
 [build.environment]
+  # Both values are public by design: the database only answers to signed-in, active accounts.
+  SUPABASE_URL = "https://rczcxscvjujokoprcdna.supabase.co"
+  SUPABASE_KEY = "sb_publishable_mq-EMupDE0ceCQpDx14seA_f7ICbLIN"
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
 [[headers]]
   for = "/*"
