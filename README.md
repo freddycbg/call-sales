@@ -26,6 +26,20 @@ CRM de ventas telefónicas con la tienda y el panel de $10K Month.
 
 201 = nuevo, 200 = duplicado, 422 = teléfono inválido, 401 = secreto incorrecto. Con `"test": true` queda marcado como PRUEBA y se puede borrar desde Agency.
 
+Todo lead nuevo entra sin asignar y avisa solo al admin. Un teléfono repetido se rechaza y queda en sus avisos.
+
+## Embudo
+
+`embudo/index.html.tmpl` es la página pública del formulario. Usa su propia clave de Vault, `funnel_form`, distinta de la interna. Cualquier visitante puede leerla en la página, así que solo sirve para enviar formularios: el servidor revisa los 11 campos, limita a 20 envíos por hora y conexión, y no dice si un teléfono ya existía.
+
+- Generar: `FORM_KEY=... OUT=carpeta VIDEO_CON=url VIDEO_SIN=url python3 embudo/build.py`. El resultado lleva la clave: no se sube a este repo.
+- Rotar: cambiar `funnel_form` en Vault y volver a generar la página. La clave interna no se toca.
+- `?prueba=1` marca el envío como PRUEBA. `?video=con` o `?video=sin` deja elegido el video.
+
+## Correo al admin
+
+Guardar en Vault una clave de Resend con el nombre `resend_key`. Sin ella el aviso queda solo dentro del CRM. La cuenta de Resend debe usar el mismo correo del admin, o tener un dominio verificado.
+
 ## Pruebas
 
 - `npm test`: pantallas y flujo en modo de prueba, a 3 anchos.

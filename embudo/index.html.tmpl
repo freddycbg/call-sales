@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguro de vida para tu familia</title>
+<meta name="description" content="Deja tus datos y un agente te llama en español para explicarte tus opciones de seguro de vida.">
+<meta property="og:title" content="Seguro de vida para tu familia"><meta property="og:description" content="Un agente te llama en español y te explica tus opciones.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..900&display=swap">
+<style>
+:root{--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--red:#cd0200;--gold:#f5c84b;--black:#0a0a0f;--bg:#f0f4f9;--bad:#b00200}
+*{box-sizing:border-box;margin:0}html{color-scheme:light;scroll-behavior:smooth}body{font:17px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--black);color:#fff;padding:20px 20px 120px}header>div,main,footer{max-width:1080px;margin:auto}header img{width:118px;height:auto;display:block;filter:invert(1)}
+main{padding:0 20px 48px;display:grid;gap:24px}h1{font-size:clamp(34px,7vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance;margin:28px 0 14px;max-width:16ch}
+header p{font-size:19px;color:#d5dbe5;max-width:46ch}.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px #0f172a1f;padding:22px}.card h2{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}.card>p{color:var(--mut)}
+#vids{margin-top:-84px}#formc{margin-top:-84px}#vids:not([hidden])+#formc{margin-top:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.pick button{min-height:54px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:inherit;cursor:pointer}.pick [aria-pressed=true]{background:var(--black);border-color:var(--black);color:#fff}.pick [hidden]{display:none}
+#player{aspect-ratio:16/9;background:var(--black);border-radius:10px;overflow:hidden}#player>*{width:100%;height:100%;border:0;display:block}
+form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;margin-top:18px}form>*{grid-column:1/-1}label,legend{font-weight:700;font-size:15.5px}
+input:not([type=radio]):not([type=checkbox]),select{display:block;width:100%;min-height:50px;margin-top:6px;border:1px solid #94a3b8;border-radius:10px;padding:0 13px;font:inherit;font-weight:400;background:#fff;color:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}fieldset{border:0;padding:0;min-width:0}fieldset div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}fieldset label{display:flex;align-items:center;gap:10px;min-height:50px;border:1px solid #94a3b8;border-radius:10px;padding:0 13px;cursor:pointer}fieldset label:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none}small{display:block;color:var(--mut);font-weight:400;font-size:14.5px;margin-top:5px}.ok1{display:flex;gap:12px;font-weight:400;font-size:15px;line-height:1.4;align-items:flex-start}
+.er{color:var(--bad);font-weight:600;font-size:14.5px;margin-top:5px}.bad input:not([type=radio]):not([type=checkbox]),.bad select,.bad fieldset label,fieldset.bad label{border-color:var(--bad)}
+.go{min-height:58px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer}.go:hover{background:#ae0200}.go:disabled{opacity:.6;cursor:wait}.hp{position:absolute;left:-9999px}
+#thanks{text-align:center;padding:48px 22px}#thanks h2{font-size:clamp(26px,5vw,36px);text-wrap:balance}#thanks i{display:block;width:64px;height:6px;border-radius:9px;background:var(--gold);margin:0 auto 22px}footer{padding:0 20px 40px;color:var(--mut);font-size:14.5px}#test{background:var(--gold);color:#000;font-weight:700;text-align:center;padding:6px}
+@media(min-width:620px){.h{grid-column:span 3}.t{grid-column:span 2}}
+@media(min-width:940px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}#vids:not([hidden])+#formc{margin-top:-84px}#vids{position:sticky;top:20px}#vids[hidden]+#formc{grid-column:1/-1;max-width:760px}}
+</style></head><body>
+<div id="test" hidden>Modo de prueba: este envío se marca como PRUEBA</div>
+<header><div><img src="data:image/png;base64,__LOGO__" alt="$10K Month" width="520" height="266"><h1>Protege a tu familia con un seguro de vida</h1><p>Deja tus datos y un agente te llama en español para explicarte qué opciones hay en tu caso.</p></div></header>
+<main>
+<section class="card" id="vids" hidden><h2>Mira el video para tu caso</h2><p>Elige el que va contigo.</p><div class="pick"><button type="button" data-v="con_estatus" aria-pressed="false">Con estatus legal</button><button type="button" data-v="sin_estatus" aria-pressed="false">Sin estatus legal</button></div><div id="player"></div></section>
+<section class="card" id="formc"><h2>¿A qué número te llamamos?</h2><p>Toma un minuto. Todos los campos son necesarios.</p>
+<form id="f" novalidate>
+<label data-k="name">Nombre completo<input name="name" autocomplete="name" maxlength="100"></label>
+<label class="h" data-k="phone">Teléfono<input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="(000) 000-0000"></label>
+<label class="h" data-k="email">Correo<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<label class="t" data-k="city">Ciudad<input name="city" autocomplete="address-level2" maxlength="100"></label>
+<label class="t" data-k="state">Estado<select name="state" autocomplete="address-level1"><option value="">Elige…</option></select></label>
+<label class="t" data-k="zip">ZIP<input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"></label>
+<label class="h" data-k="best_time">Mejor hora para llamarte<select name="best_time"><option value="">Elige…</option><option>Mañana</option><option>Tarde</option><option>Noche</option><option>Cualquier hora</option></select></label>
+<label class="h" data-k="lang">Idioma<select name="lang"><option value="es">Español</option><option value="en">English</option></select></label>
+<fieldset data-k="legal_status"><legend>¿Tienes estatus legal en Estados Unidos?</legend><div><label><input type="radio" name="legal_status" value="si">Sí</label><label><input type="radio" name="legal_status" value="no">No</label></div><small>Solo lo ven el administrador y el agente que te atiende.</small></fieldset>
+<fieldset data-k="video"><legend>¿Qué video viste?</legend><div><label><input type="radio" name="video" value="con_estatus">Con estatus</label><label><input type="radio" name="video" value="sin_estatus">Sin estatus</label></div></fieldset>
+<div data-k="consent"><label class="ok1"><input type="checkbox" name="consent" value="si"><span>Acepto que un agente me llame o me escriba por SMS o WhatsApp al número que di, sobre seguros de vida. Aceptar no me obliga a comprar. Puedo pedir en cualquier momento que dejen de contactarme.</span></label></div>
+<div class="hp" aria-hidden="true"><input name="contacto_extra" tabindex="-1" autocomplete="off"></div>
+<p class="er" id="msg" role="alert" hidden></p><button class="go">Quiero que me llamen</button></form></section>
+<section class="card" id="thanks" tabindex="-1" role="status" hidden style="grid-column:1/-1;margin-top:-84px"><i></i><h2>Gracias, en los próximos 5 minutos te estaremos contactando</h2></section>
+</main><footer>Usamos tus datos solo para contactarte sobre seguros de vida.</footer>
+<script>
+/* Ajustes: la clave exclusiva de este formulario y los dos videos (YouTube, Vimeo o un .mp4). Sin videos, esa sección no se muestra. */
+const AJUSTES={url:'__URL__',clave:'__KEY__',video_con_estatus:'__VIDEO_CON__',video_sin_estatus:'__VIDEO_SIN__'};
+const $=s=>document.querySelector(s),f=$('#f'),q=new URLSearchParams(location.search),test=q.get('prueba')=='1';$('#test').hidden=!test;
+f.state.insertAdjacentHTML('beforeend','AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:Distrito de Columbia,FL:Florida,GA:Georgia,HI:Hawái,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Luisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Míchigan,MN:Minnesota,MS:Misisipi,MO:Misuri,MT:Montana,NE:Nebraska,NV:Nevada,NH:Nuevo Hampshire,NJ:Nueva Jersey,NM:Nuevo México,NY:Nueva York,NC:Carolina del Norte,ND:Dakota del Norte,OH:Ohio,OK:Oklahoma,OR:Oregón,PA:Pensilvania,PR:Puerto Rico,RI:Rhode Island,SC:Carolina del Sur,SD:Dakota del Sur,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:Virginia Occidental,WI:Wisconsin,WY:Wyoming'.split(',').map(x=>`<option value="${x.slice(0,2)}">${x.slice(3)}</option>`).join(''));
+const V={con_estatus:AJUSTES.video_con_estatus,sin_estatus:AJUSTES.video_sin_estatus};
+function show(k){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));const r=f.querySelector(`[name=video][value=${k}]`);r.checked=true;const u=V[k];if(!u)return;
+const y=/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(u),v=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u),e=document.createElement(y||v?'iframe':'video');e.src=y?'https://www.youtube-nocookie.com/embed/'+y[1]:v?'https://player.vimeo.com/video/'+v[1]:u;if(y||v){e.allow='fullscreen; encrypted-media; picture-in-picture';e.title='Video'}else{e.controls=true;e.playsInline=true}$('#player').replaceChildren(e)}
+document.querySelectorAll('[data-v]').forEach(b=>{b.hidden=!V[b.dataset.v];b.onclick=()=>show(b.dataset.v)});$('#vids').hidden=!V.con_estatus&&!V.sin_estatus;
+/* ?video=con o ?video=sin en el enlace del anuncio deja elegido el video. */
+const q0={con:'con_estatus',sin:'sin_estatus'}[q.get('video')]||(V.con_estatus?'con_estatus':V.sin_estatus?'sin_estatus':'');if(q0&&(q.get('video')||!$('#vids').hidden))show(q0);
+const TXT={name:'Escribe tu nombre completo.',phone:'Escribe un teléfono de 10 dígitos de Estados Unidos.',email:'Revisa el correo.',city:'Escribe tu ciudad.',state:'Elige tu estado.',zip:'El ZIP tiene 5 números.',best_time:'Elige una hora.',lang:'Elige un idioma.',legal_status:'Elige Sí o No.',video:'Elige un video.',consent:'Marca esta casilla para que podamos llamarte.'};
+const OK={name:v=>v.length>=2,phone:v=>/^1?[2-9]\d{2}[2-9]\d{6}$/.test(v.replace(/\D/g,'')),email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),city:v=>v.length>=2,state:v=>v,zip:v=>/^\d{5}$/.test(v),best_time:v=>v,lang:v=>v,legal_status:v=>v,video:v=>v,consent:v=>v=='si'};
+function mark(keys){f.querySelectorAll('.er:not(#msg)').forEach(e=>e.remove());f.querySelectorAll('[data-k]').forEach(b=>{const on=keys.includes(b.dataset.k),i=b.querySelector('input,select');b.classList.toggle('bad',on);if(on){i.setAttribute('aria-invalid','true');b.insertAdjacentHTML('beforeend',`<span class="er" style="display:block">${TXT[b.dataset.k]}</span>`)}else i.removeAttribute('aria-invalid')});if(keys.length)f.querySelector(`[data-k=${keys[0]}]`).querySelector('input,select').focus()}
+const say=t=>{$('#msg').hidden=!t;$('#msg').textContent=t};
+f.onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntries(new FormData(f));for(const k in d)d[k]=d[k].trim();const bad=Object.keys(OK).filter(k=>!OK[k](d[k]||''));mark(bad);if(bad.length)return;
+const b=f.querySelector('.go');b.disabled=true;b.textContent='Enviando…';try{if(test)d.test='si';const r=await fetch(AJUSTES.url,{method:'POST',headers:{'content-type':'application/json','x-webhook-secret':AJUSTES.clave},body:JSON.stringify(d)});
+if(r.ok){$('#vids').hidden=true;$('#formc').hidden=true;$('#thanks').hidden=false;$('#thanks').focus();scrollTo(0,0);return}
+const j=await r.json().catch(()=>({}));if(r.status==422&&j.fields)mark(j.fields.filter(k=>TXT[k]));else say(r.status==429?'Hay demasiados envíos desde tu conexión. Intenta más tarde.':'No pudimos guardar tus datos. Intenta otra vez en un momento.')}catch{say('No hay conexión. Revisa tu internet e intenta otra vez.')}b.disabled=false;b.textContent='Quiero que me llamen'};
+</script></body></html>

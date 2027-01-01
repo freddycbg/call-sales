@@ -156,7 +156,7 @@ if(!inPop||(b&&b.parentElement===inPop&&b.type!='submit'&&b.tagName=='BUTTON'))p
 if($('#side').classList.contains('on')&&!e.target.closest('#side')&&b?.dataset.a!='side')$('#side').classList.remove('on');
 if(!b)return;const d=b.dataset;if(crmClick(b,d)!==false)return;if(b.closest('#pn'))$('#pn').classList.remove('on');
 if(d.a)A[d.a](b);
-else if(d.ltab){S.ltab=d.ltab;render()}else if(d.ct){ct=d.ct;render()}else if(d.ctb){ctb=d.ctb;render()}else if(d.cv){cv=d.cv;render()}
+else if(d.ltab){S.ltab=d.ltab;S.sel=[];S.pg=1;render()}else if(d.ct){ct=d.ct;render()}else if(d.ctb){ctb=d.ctb;render()}else if(d.cv){cv=d.cv;render()}
 else if(d.cm){const m=+d.cm;if(!m)cd=new Date();else if(cv=='Month')cd=new Date(cd.getFullYear(),cd.getMonth()+m,1);else cd=new Date(cd.getFullYear(),cd.getMonth(),cd.getDate()+m*(cv=='Week'?7:1));render()}
 else if(d.ord){const o=S.orders[+d.ord];info(`Demo order #${+d.ord+1}`,o.items.map(c=>`<div class="ro"><span>${c.q} ${c.t} · ${c.a}${c.s?' · '+NM[c.s]:''}</span><b>${usd(c.q*c.p)}</b></div>`).join(''))}
 else if(d.rt){sd.t=+d.rt;const y=$('#st .dm').scrollTop;drawS();$('#st .dm').scrollTop=y}else if(d.stab){sd.tab=d.stab;drawS()}else if(d.va){$('#vamt').value=d.va;vok()}
@@ -180,7 +180,7 @@ if(t.id=='photo'&&t.files[0]){const r=new FileReader;r.onload=()=>{photo=r.resul
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.f;if(FM[k]){Promise.resolve().then(()=>FM[k](f)).catch(e=>toast(e.message));return}
 if(k=='date'){const a=$('#dFrom').value,b=$('#dTo').value;if(a>b)return toast('The From date must come before the To date');S.custom=[a,b];popx();render();toast('Date range applied')}
 if(k=='prof'){$$('[data-p]',f).forEach(x=>S.prof[x.dataset.p]=x.value);if($('[data-lic]',f))S.lic=$$('[data-lic]:checked',f).map(x=>x.dataset.lic);if(CFG){const d={...D.me.details,lic:S.lic};$$('[data-p]',f).forEach(x=>d[x.dataset.p]=x.value);act('save_details',{p:d},'Guardado');return}render();toast('Saved in this demo session')}
-if(k=='find'){const q=$('#findQ').value;S.board=false;S.ltab='Leads';if(location.hash!='#leads')history.replaceState(null,'','#leads');route();S.q=q;S.pg=1;render()}});
+if(k=='find'){const q=$('#findQ').value;S.board=false;S.ltab='Found';S.f={};S.custom=null;if(location.hash!='#leads')history.replaceState(null,'','#leads');route();S.q=q;S.pg=1;render()}});
 function start(d){if(d&&d.cart)S={...S,...d};$('#mks').innerHTML=MK.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');market();demo();route();if(S.open)openD()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
