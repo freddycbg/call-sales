@@ -306,7 +306,9 @@ let ch,lt;
 async function enter(session){const id=session?.user?.id||null;if(id===D.uid)return;D.uid=id;if(ch){sb.removeChannel(ch);ch=null}off='';
 if(!id){TABLES.forEach(t=>D[t]=[]);D.me=null;ready=true;return render()}
 ready=false;render();try{await load();if(D.uid!==id)return;if(!D.me?.active){D.me=null;off='Tu cuenta todavía no está activa. Avísale a tu administrador.'}}catch{off='No se pudieron cargar los datos. Recarga la página.'}ready=true;render();
-if(D.me){ch=sb.channel('crm-'+id);for(const table of['leads','attempts','sales','notices'])ch.on('postgres_changes',{event:'*',schema:'public',table},p=>{if(table=='notices'&&p.eventType=='INSERT')toast(p.new.kind=='fresh'?'Lead nuevo en la '+POOL:'Duplicado rechazado: mira la campana');clearTimeout(lt);lt=setTimeout(async()=>{try{await load();if(calm())render();else topbar()}catch{}},800)});ch.subscribe()}}
+if(D.me){const again=()=>{clearTimeout(lt);lt=setTimeout(async()=>{try{await load();if(calm())render();else topbar()}catch{}},800)};
+/* The first connection can take a while to start: on 'ready' load whatever came in meanwhile. */
+ch=sb.channel('crm-'+id).on('system',{},p=>{if(p.extension=='postgres_changes'&&p.status=='ok')again()});for(const table of['leads','attempts','sales','notices'])ch.on('postgres_changes',{event:'*',schema:'public',table},p=>{if(table=='notices'&&p.eventType=='INSERT')toast(p.new.kind=='fresh'?'Lead nuevo en la '+POOL:'Duplicado rechazado: mira la campana');again()});ch.subscribe()}}
 if(CFG){sb=supabase.createClient(CFG.url,CFG.key);sb.auth.onAuthStateChange((e,s)=>{if(e=='PASSWORD_RECOVERY')recov=true;setTimeout(async()=>{await enter(s);if(recov&&D.me){recov=false;location.hash='dashboard';setTimeout(()=>CA.pass(),200)}})});
 setInterval(async()=>{if(D.me&&!document.hidden){try{await load();if(calm()&&!$('#st').open)render()}catch{}}},3e5)}
 setInterval(()=>$$('[data-tz]').forEach(e=>{const l=byId(e.dataset.tz);if(l)e.innerHTML=clock(l)}),3e4);
