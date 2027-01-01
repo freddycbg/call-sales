@@ -1,0 +1,10 @@
+[A-Z]{2}( \(\d+\))?( OK WI| [A-Z]{2})*
+Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Maine|Maryland|Massachusetts|Minnesota|Montana|Nebraska|Nevada|Ohio|Oklahoma|Rhode Island|Tennessee|Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming
+\$10K Month|© 2026 \$10K Month|(03 )?10K Connect|Google Sheets
+(San Antonio|Oklahoma City|Phoenix|Columbia|Aurora)(, [A-Z]{2}( \(\d+\))?)?
+Jr|Sr|III|Jr, Sr, III|NPN|NPN \d+|AIL|NFD
+Verizon|T-Mobile|AT&T|iPhone|Android|IceHook|Nomorobo|Main Street Ins|Hiya \(AT&T\)|(Verizon|T-Mobile|AT&T) · (iPhone|Android)
+\((\d+|§) KB\)
+https://.*|alex@example.com
+\d* ?[A-Z]?[a-z]{2,3}\.? ?\d*|[A-Z]?[a-z]+( de)? 20\d\d
+AP \$[\d,.]+|GOAT|a@example.com|Alex Morgan|.*Leo.*|Nora Bell|(Ana, )?M Ruiz PRUEBA|[A-Z][a-z]+ [A-Z][a-z]+ PRUEBA

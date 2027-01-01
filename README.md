@@ -49,3 +49,9 @@ Guardar en Vault una clave de Resend con el nombre `resend_key`. Sin ella el avi
 Los guiones y la política de reemplazos son borradores propios: deben revisarlos la agencia y un abogado. No hay cobros, verificación NIPR ni telefonía conectados.
 
 Iconos Phosphor (MIT) y letra Source Sans 3 (OFL).
+
+## Idiomas
+El sitio sale en español; cada persona puede pasar su vista a inglés con ES/EN (barra superior, menú lateral o Perfil) y queda guardado en `profiles.lang`.
+- Los textos están en `src/words.txt`, uno por línea: inglés = español. Un texto nuevo en pantalla necesita su línea ahí.
+- Los datos (nombres, notas, fuentes, productos) se muestran con `dx()` en vez de `esc()`, y así nunca se traducen.
+- `NODE_PATH=<node_modules con acorn y acorn-walk> node test/words.js` avisa si falta una traducción; `test/flow.js` lo revisa en pantalla y `test/prod-lang.js` en el sitio publicado.

@@ -97,7 +97,11 @@ select t.ok('20 an hour per connection', (select bool_and(form_allowed('1.1.1.1'
 reset role; select t.ok('funnel fields saved, unassigned', (select assigned_to is null and not legal_status and best_time='Tarde' and video_seen='sin_estatus' and consent_at is not null from leads where phone='+13055550188'));
 select t.ok('hours', private.in_hours('{America/New_York}','2026-07-01 12:00Z') and not private.in_hours('{America/New_York}','2026-07-01 11:59Z') and not private.in_hours('{America/New_York}','2026-07-02 01:00Z') and private.in_hours('{}',now()) is null and not private.in_hours('{America/New_York,America/Chicago}','2026-07-01 12:30Z'));
 set role authenticated; select set_config('request.uid', :'A', false);
+select t.ok('everyone starts in Spanish', (select bool_and(lang='es') from profiles));
+select set_config('request.uid', :'B', false); select set_lang('en'); select t.fails('unknown language refused','select set_lang(''fr'')','lang');
+select set_config('request.uid', :'A', false); select t.ok('language changes only on the own profile', (select count(*) from profiles where lang='en')=1 and (select lang='en' from profiles where id=:'B'));
 select set_active(:'B',false); select set_config('request.uid', :'B', false);
+select t.fails('deactivated agent cannot change the language','select set_lang(''es'')','No autorizado');
 select t.ok('deactivated agent loses access', (select count(*)=0 from leads)); select set_config('request.uid', :'A', false);
 select t.ok('test data removed', delete_test_data()=15);
 select t.ok('no leads left', (select count(*)=0 from leads));
